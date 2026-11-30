@@ -2,9 +2,9 @@
   "use strict";
   const DATA=window.MEDIA_DATA, root=document.getElementById("app");
   if(!DATA||!root){return;}
-  const {groups,weeks,lessons}=DATA;
+  const {groups,weeks,lessons,aiVisuals={}}=DATA;
   const filter={audience:"g56",week:0};
-  const state={lesson:null,step:0,answer:null,score:0,clues:new Set()};
+  const state={lesson:null,step:0,answer:null,score:0,clues:new Set(),hotspot:null};
   const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const getGroup=id=>groups.find(g=>g.id===id);
   const getWeek=id=>weeks.find(w=>w.id===id);
@@ -50,7 +50,30 @@
       '<a class="btn btn-primary" href="#lesson=teachers-w1">Матеріали для педагогів ↗</a></section>';
     document.title="Медіадетектив | Місячник медіаграмотності 2026";
   }
+
+  function renderAiVisual(spec,l){
+    const active=typeof state.hotspot==="number"?spec.hotspots[state.hotspot]:null;
+    return '<div class="visual image-lab">'+
+      '<div class="visual-badge">ШІ-ЛАБОРАТОРІЯ · ЗГЕНЕРОВАНИЙ НАВЧАЛЬНИЙ КАДР</div>'+
+      '<p class="image-instruction">Розглянь зображення, знайди дивні деталі та відкривай маркери. Це підказки для перевірки, не автоматичні докази.</p>'+
+      '<div class="image-frame">'+
+      '<img src="'+esc(spec.image)+'" alt="'+esc(spec.alt)+'" loading="eager" width="360" height="360">'+
+      spec.hotspots.map((spot,i)=>'<button type="button" class="hotspot'+(state.hotspot===i?' is-active':'')+'" data-action="hotspot" data-index="'+i+'" '+
+        'style="left:'+Number(spot.x)+'%;top:'+Number(spot.y)+'%;" aria-pressed="'+(state.hotspot===i)+'" aria-label="Підказка '+(i+1)+': '+esc(spot.title)+'">'+
+        '<span>'+(i+1)+'</span></button>').join('')+
+      '</div>'+
+      '<p class="image-note">'+esc(spec.caption)+'</p>'+
+      '<div class="hotspot-legend" role="group" aria-label="Візуальні знахідки">'+
+      spec.hotspots.map((spot,i)=>'<button type="button" class="hotspot-chip'+(state.hotspot===i?' is-active':'')+'" '+
+      'data-action="hotspot" data-index="'+i+'" aria-pressed="'+(state.hotspot===i)+'">'+(i+1)+'. '+esc(spot.title)+'</button>').join('')+
+      '</div>'+
+      '<div class="hotspot-panel" role="status" aria-live="polite">'+
+      (active?'<strong>🔎 '+esc(active.title)+'</strong><p>'+esc(active.why)+'</p>':
+      '<strong>Почни розслідування</strong><p>Натисни на пронумеровану точку або кнопку під зображенням, щоб отримати пояснення.</p>')+
+      '</div></div>';
+  }
   function visual(l){
+    if(aiVisuals[l.id])return '<div id="ai-image-region">'+renderAiVisual(aiVisuals[l.id],l)+'</div>';
     const w=getWeek(l.week);
     return '<div class="visual"><div class="visual-badge">СИМУЛЯЦІЯ · НАВЧАЛЬНИЙ ПРИКЛАД · '+esc(w.label)+'</div>'+
       '<div class="visual-screen"><div class="fake-source">◉ '+esc(l.source)+'</div>'+
@@ -79,7 +102,7 @@
       '<p id="share-status" class="tiny muted" role="status" aria-live="polite"></p></aside>';
   }
   function renderLesson(l){
-    if(state.lesson!==l.id){state.lesson=l.id;state.step=0;state.answer=null;state.score=0;state.clues=new Set();}
+    if(state.lesson!==l.id){state.lesson=l.id;state.step=0;state.answer=null;state.score=0;state.clues=new Set();state.hotspot=null;}
     const w=getWeek(l.week),g=getGroup(l.group);
     root.innerHTML=
       '<nav class="breadcrumb" aria-label="Навігація"><a href="#">← До всіх уроків</a> / '+
@@ -147,6 +170,21 @@
     if(act==="clue"){
       const idx=Number(btn.dataset.index);if(state.clues.has(idx))state.clues.delete(idx);else state.clues.add(idx);
       const region=document.getElementById("clue-region");if(region)region.innerHTML=clues(lessonById(state.lesson));return;
+    }
+
+    if(act==="hotspot"){
+      const spec=aiVisuals[state.lesson],l=lessonById(state.lesson);
+      if(!spec||!l)return;
+      const idx=Number(btn.dataset.index);
+      if(!Number.isInteger(idx)||idx<0||idx>=spec.hotspots.length)return;
+      state.hotspot=state.hotspot===idx?null:idx;
+      const region=document.getElementById("ai-image-region");
+      if(region){
+        region.innerHTML=renderAiVisual(spec,l);
+        const focusTarget=region.querySelector('[data-action="hotspot"][data-index="'+idx+'"]');
+        if(focusTarget)focusTarget.focus({preventScroll:true});
+      }
+      return;
     }
     if(act==="pick"){
       if(state.answer!==null)return;
