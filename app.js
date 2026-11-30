@@ -54,7 +54,7 @@
   function renderAiVisual(spec,l){
     const active=typeof state.hotspot==="number"?spec.hotspots[state.hotspot]:null;
     return '<div class="visual image-lab">'+
-      '<div class="visual-badge">ШІ-ЛАБОРАТОРІЯ · ЗГЕНЕРОВАНИЙ НАВЧАЛЬНИЙ КАДР</div>'+
+      '<div class="visual-badge">ШІ-ЛАБОРАТОРІЯ · СИНТЕТИЧНА НАВЧАЛЬНА ІЛЮСТРАЦІЯ</div>'+
       '<p class="image-instruction">Розглянь зображення, знайди дивні деталі та відкривай маркери. Це підказки для перевірки, не автоматичні докази.</p>'+
       '<div class="image-frame">'+
       '<img src="'+esc(spec.image)+'" alt="'+esc(spec.alt)+'" loading="eager" width="360" height="360">'+
