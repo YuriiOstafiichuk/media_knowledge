@@ -83,3 +83,23 @@ summary{cursor:pointer;font-weight:850;color:var(--cyan)}
 @media(max-width:520px){.container{width:min(100% - 24px,1160px)}.site-header .header-link{font-size:.75rem}.brand{font-size:.82rem}.hero{padding-top:44px}.hero:after{font-size:200px;top:0}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:12px}.stat b{font-size:1.35rem}.stat small{font-size:.72rem}.lesson-card,.panel,.guide-banner{padding:17px}.footer-grid{grid-template-columns:1fr;gap:20px}.visual{padding:10px}.visual-screen{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#131c35}.site-header,.site-footer,.breadcrumb,.btn,.tabbar,.week-strip,.quiz-options,.clue-list{display:none!important}.panel,.visual,.side-panel,.guide-banner{background:white;color:#111;border:1px solid #aaa;break-inside:avoid}.lesson-layout{display:block}.side-panel{position:static}.muted,.panel p,.side-panel li{color:#222}h1,.gradient-text{color:#111;background:none;-webkit-text-fill-color:#111}}
+
+
+/* ШІ-лабораторія: маркери прив'язані до реальних деталей у навчальних фото. */
+.image-lab{padding:18px}
+.image-instruction{font-size:.93rem;color:#d9e7fb;margin:0 0 14px!important}
+.image-frame{position:relative;max-width:520px;margin:0 auto;border-radius:16px;overflow:hidden;background:#11182b;border:1px solid var(--line);aspect-ratio:1}
+.image-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.hotspot{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:35px;height:35px;background:#6ce5ef;color:#0d2030;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 7px rgba(108,229,239,.22),0 6px 18px #0008;font-weight:900;font-size:.88rem;z-index:1;transition:transform .18s,background .18s}
+.hotspot:hover{transform:translate(-50%,-50%) scale(1.1)}
+.hotspot.is-active{background:var(--lime);box-shadow:0 0 0 8px rgba(198,240,139,.3),0 6px 18px #0008}
+.image-note{margin:13px 0!important;color:#c2cee2;font-size:.87rem}
+.hotspot-legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.hotspot-chip{border:1px solid var(--line);background:#273656;color:#edf5ff;border-radius:999px;padding:8px 12px;font-weight:800;font-size:.84rem;transition:background .15s}
+.hotspot-chip:hover{border-color:var(--cyan)}
+.hotspot-chip.is-active{color:#0d2030;background:var(--cyan);border-color:var(--cyan)}
+.hotspot-panel{padding:15px 17px;background:#182b45;border:1px solid var(--line);border-radius:14px;margin-top:15px;min-height:104px}
+.hotspot-panel strong{display:block;color:#f4f7ff;margin-bottom:6px}
+.hotspot-panel p{color:#d9e7f3;margin:0;font-size:.92rem}
+@media(max-width:520px){.image-lab{padding:10px}.hotspot{width:29px;height:29px}.hotspot-chip{width:100%;border-radius:10px;text-align:left}}
+@media print{.hotspot{border:2px solid #000;color:#000;box-shadow:none;background:#fff}.hotspot-legend{display:none}.hotspot-panel{color:#111;background:#fff}.hotspot-panel p{color:#111}.image-frame{break-inside:avoid}}
