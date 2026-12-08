@@ -41,6 +41,8 @@
       '<div class="stats" aria-label="Про проєкт"><div class="stat"><b>16</b><small>інтерактивних уроків</small></div>'+
       '<div class="stat"><b>4</b><small>тематичні тижні</small></div>'+
       '<div class="stat"><b>0</b><small>акаунтів і збору даних</small></div></div>'+
+      '<section aria-labelledby="presentation-heading" style="margin-bottom:32px"><div class="section-head"><div><p class="eyebrow">Лекторій</p><h2 id="presentation-heading">Презентації</h2></div><p>Для інтерактивної дошки та самостійного перегляду</p></div>'+
+      '<section class="guide-banner"><div><p class="eyebrow">🛡 Онлайн-безпека · 7–11 класи</p><h2>Твоя безпека в інтернеті</h2><p>28 слайдів · 35–45 хв · Теорія, приклади та 6 інтерактивних ситуацій наприкінці.</p></div><a class="btn btn-primary" href="lectures/online-safety.html">Відкрити презентацію →</a></section></section>'+
       '<section aria-labelledby="choose-heading"><div class="section-head"><div><p class="eyebrow">Навчальні місії</p><h2 id="choose-heading">Обери свою команду</h2></div><p>Готово для класної години</p></div>'+
       audienceButtons()+weekButtons()+
       '<div class="lesson-grid">'+selected.map(card).join('')+'</div></section>'+
