@@ -37,6 +37,7 @@
       '<h1>Не вір на слово.<br><span class="gradient-text">Перевіряй.</span></h1>'+
       '<p class="hero-lead">Спробуй себе в ролі медіадетектива: досліджуй повідомлення, шукай ознаки маніпуляцій і приймай власні рішення.</p>'+
       '<div class="hero-pill">✦ Короткі уроки · Без реєстрації · На телефоні й на проєкторі</div>'+
+      '<div style="margin-top:20px"><a class="btn btn-primary" href="lectures/online-safety.html">🛡 Онлайн-безпека · Відкрити презентацію →</a></div>'+
       '</section>'+
       '<div class="stats" aria-label="Про проєкт"><div class="stat"><b>16</b><small>інтерактивних уроків</small></div>'+
       '<div class="stat"><b>4</b><small>тематичні тижні</small></div>'+
